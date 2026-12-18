@@ -53,7 +53,7 @@ window.FIESTA = {
   // ---------- CONFETI ----------
   confeti: {
     activo: true,
-    despuesDe: 5,      // segundos desde que se abre la página
+    despuesDe: 2,      // segundos desde que se abre la página
     cantidad: 1,       // 0.5 = poco, 1 = normal, 2 = mucho
     velocidad: 1,      // 0.5 = lento, 2 = rápido
     tamano: 1,         // tamaño de los papelitos
