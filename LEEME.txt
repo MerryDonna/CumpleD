@@ -1,0 +1,38 @@
+FIESTA — VERSIÓN EDITABLE
+=========================
+
+ARCHIVOS
+  index.html        La página. Ábrela con doble clic (no hace falta editarla).
+  config.js         TODO lo que quieres cambiar: textos, colores, tiempos, movimiento, confeti.
+  estilos.css       Diseño (solo si quieres retocar fuentes o formas).
+  script.js         Lógica (no hace falta tocarlo).
+  imagenes/fondo.jpg  La imagen del cuadro (afiche con guirnaldas y serpentinas, sin letras).
+
+CÓMO EDITAR
+  1. Abre config.js con el Bloc de notas (o cualquier editor de texto).
+  2. Cambia lo que quieras, por ejemplo el texto:   grande: "Dayanna",
+  3. Guarda y en el navegador presiona F5 (o recarga) para ver el cambio.
+
+CAMBIAR LA IMAGEN
+  - Opción A: reemplaza imagenes/fondo.jpg por tu imagen (mismo nombre).
+  - Opción B: copia tu imagen a la carpeta imagenes y en config.js escribe:
+        imagen: "imagenes/mi-foto.jpg",
+  - El cuadro adopta la proporción de tu imagen (vertical, horizontal o cuadrada).
+  - Si tu imagen ya trae letras, deja los 4 textos en "" para ocultarlos.
+  - Si tu imagen tiene otra distribución, mueve el bloque de texto con "textoArriba".
+
+AJUSTES ÚTILES
+  confeti.despuesDe : segundos antes de que empiece el confeti (5 por defecto).
+  confeti.cantidad  : 0.5 poco · 1 normal · 2 mucho.
+  confeti.activo    : false para desactivarlo.
+  balanceo.grados   : inclinación del vaivén (0.5 suave · 5 fuerte).
+  temblor.fuerza    : 0.5 suave · 2 fuerte.   balanceo.activo / temblor.activo: true o false.
+  textos.horario    : la línea de fecha y hora (entre el subtítulo y Campoy).
+  textos.encuentro  : la línea pequeña "Punto de encuentro" debajo de Campoy.
+  tamano            : agranda (1.2) o achica (0.8) cada línea de texto.
+
+SI ALGO FALLA
+  - Si la página sale en blanco o sin cambios: revisa que en config.js no falte una coma o
+    una comilla. Un error ahí impide que se apliquen tus cambios (se usan los valores por defecto).
+  - Mantén todos los archivos juntos en la misma carpeta.
+  - Todo funciona sin internet.

@@ -1,0 +1,91 @@
+/* Estilos de la página. Los valores que cambian (colores, tamaños, tiempos)
+   vienen de config.js; aquí solo se define la forma. */
+:root{
+  --ratio:439/621;
+  --bg1:#f4f2e8;--bg2:#e4e2d3;--bg3:#cfcdbd;
+  --sway-deg:2.4deg;--sway-time:3.8s;--tremble:1;
+  --top:24%;
+  --c-script:#fff;--c-sub:#fff;--c-lugar:#fff;
+  --g1:#ff8a1a;--g2:#ff4d4d;--g3:#ff1f7d;
+  --s-script:1;--s-grande:1;--s-sub:1;--s-lugar:1;--s-encuentro:1;--s-horario:1;--c-horario:#ffd21a;--c-encuentro:#fff;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 35%,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---------- Cuadro: balanceo + temblor ---------- */
+.stage{perspective:1200px;padding:2vh 3vw}
+.sway{transform-origin:50% 6%;will-change:transform}
+.sway.on{animation:sway var(--sway-time) ease-in-out infinite}
+.tremble.on{animation:tremble .32s linear infinite;will-change:transform}
+@keyframes sway{
+  0%,100%{transform:rotate(calc(var(--sway-deg)*-1)) translateX(-6px)}
+  50%{transform:rotate(var(--sway-deg)) translateX(6px)}
+}
+@keyframes tremble{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(calc(1.2px*var(--tremble)),calc(-1px*var(--tremble))) rotate(calc(.12deg*var(--tremble)))}
+  40%{transform:translate(calc(-1px*var(--tremble)),calc(1.2px*var(--tremble))) rotate(calc(-.1deg*var(--tremble)))}
+  60%{transform:translate(calc(1px*var(--tremble)),calc(1px*var(--tremble))) rotate(calc(.1deg*var(--tremble)))}
+  80%{transform:translate(calc(-1.2px*var(--tremble)),calc(-.8px*var(--tremble))) rotate(calc(-.12deg*var(--tremble)))}
+  100%{transform:translate(0,0)}
+}
+
+.card{
+  position:relative;
+  height:min(92vh,calc(94vw / (var(--ratio))));
+  aspect-ratio:var(--ratio);
+  container-type:inline-size;
+  background:#0b0a4a;
+  box-shadow:0 18px 40px rgba(20,20,60,.38),0 2px 6px rgba(0,0,0,.3);
+  overflow:hidden;
+  user-select:none;-webkit-user-select:none;
+}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+
+/* ---------- Textos ---------- */
+.txt{
+  position:absolute;left:0;right:0;top:var(--top);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:0 8cqw;
+}
+.txt div:empty{display:none}
+.script{
+  font-family:"Segoe Script","Brush Script MT","Lucida Handwriting","Snell Roundhand","Apple Chancery",cursive;
+  font-style:italic;font-weight:400;color:var(--c-script);
+  font-size:calc(11cqw*var(--s-script));line-height:1.1;white-space:nowrap;
+}
+.big{
+  font-family:Impact,"Haettenschweiler","Arial Narrow Bold","Roboto Condensed","Oswald",sans-serif;
+  font-weight:900;text-transform:uppercase;letter-spacing:.02em;
+  font-size:calc(21cqw*var(--s-grande));line-height:.95;white-space:nowrap;margin-top:-.6cqw;
+  background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .6cqw 1.2cqw rgba(255,60,110,.35));
+}
+.sub{
+  margin-top:4.5cqw;font-weight:300;text-transform:uppercase;letter-spacing:.09em;color:var(--c-sub);
+  font-size:calc(6.6cqw*var(--s-sub));line-height:1.1;white-space:nowrap;
+}
+.when{
+  margin-top:5cqw;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--c-horario);
+  font-size:calc(6cqw*var(--s-horario));line-height:1.1;white-space:nowrap;
+  text-shadow:0 0 2cqw rgba(255,210,26,.35);
+}
+.place{
+  margin-top:4.5cqw;font-weight:200;text-transform:uppercase;letter-spacing:.12em;color:var(--c-lugar);
+  font-size:calc(13cqw*var(--s-lugar));line-height:1;white-space:nowrap;
+  text-shadow:0 0 2.5cqw rgba(140,160,255,.45);
+}
+
+.meet{
+  margin-top:4.5cqw;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--c-encuentro);
+  font-size:calc(4.2cqw*var(--s-encuentro));line-height:1.2;white-space:nowrap;opacity:.92;
+}
+
+/* ---------- Confeti ---------- */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
